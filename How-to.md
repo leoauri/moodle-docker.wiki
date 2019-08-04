@@ -18,3 +18,19 @@ Visit the front-facing site to trigger Moodle's database init, etc.
 
 Run `bin/moodle-restore path/to/backup`.
 The directory provided should contain a pgsql dump named db_backup.sql and a moodledata directory.  
+
+## Update
+
+pass
+
+## Run tests
+
+### Acceptance tests
+
+`bin/moodle-docker-compose exec webserver php admin/tool/behat/cli/init.php` to initialise behat environment.
+
+`bin/moodle-docker-compose exec webserver php admin/tool/behat/cli/run.php --tags=@street_college` runs all tests for [street-college-moodle-core](https://github.com/leoauri/street-college-moodle-core) codebase.  
+
+## Stop
+
+Use `bin/moodle-docker-compose stop` to stop the environment and `bin/moodle-docker-compose down` to pull it down.
