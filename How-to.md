@@ -31,6 +31,17 @@ pass
 
 `bin/moodle-docker-compose exec webserver php admin/tool/behat/cli/run.php --tags=@street_college` runs all tests for [street-college-moodle-core](https://github.com/leoauri/street-college-moodle-core) codebase.  
 
+### Unit tests
+
+`bin/moodle-docker-compose exec webserver php admin/tool/phpunit/cli/init.php` to initialise phpunit environment.
+
+Unit tests use the non-standard suffix "test.php", so option `--test-suffix='test.php'` has to be included in the test command.  This runs tests from the `theme/street_college/tests` directory:  
+`bin/moodle-docker-compose exec webserver vendor/bin/phpunit --test-suffix='test.php' theme/street_college/tests`
+
+Tests for custom Street College code can be run with these commands:  
+- `bin/moodle-docker-compose exec webserver vendor/bin/phpunit --test-suffix='test.php' theme/street_college/tests`
+- `bin/moodle-docker-compose exec webserver vendor/bin/phpunit --test-suffix='test.php' blocks/course_participants/tests`
+
 ## Stop
 
 Use `bin/moodle-docker-compose stop` to stop the environment and `bin/moodle-docker-compose down` to pull it down (destroy data).
