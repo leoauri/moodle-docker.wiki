@@ -33,4 +33,6 @@ pass
 
 ## Stop
 
-Use `bin/moodle-docker-compose stop` to stop the environment and `bin/moodle-docker-compose down` to pull it down.
+Use `bin/moodle-docker-compose stop` to stop the environment and `bin/moodle-docker-compose down` to pull it down (destroy data).
+
+Use `bin/moodle-docker-compose up -d --build` to rebuild the webserver if you are making changes to the docker machine.  
