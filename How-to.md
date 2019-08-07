@@ -12,7 +12,7 @@
   - `git submodule update`
 - run `bin/moodle-docker-compose up -d` to start the docker environment.
 
-Visit the front-facing site to trigger Moodle's database init, etc.
+Visit the front-facing site to trigger Moodle's database init, or use `bin/moodle-docker-compose exec webserver php admin/cli/install_database.php --agree-license --fullname="Docker moodle" --shortname="docker_moodle" --adminpass="admin" --adminemail="admin@e.mail"` to set up for manual testing.
 
 ## Restore from a backup
 
