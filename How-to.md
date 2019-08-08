@@ -19,9 +19,26 @@ Visit the front-facing site to trigger Moodle's database init, or use `bin/moodl
 Run `bin/moodle-restore path/to/backup`.
 The directory provided should contain a pgsql dump named db_backup.sql and a moodledata directory.  
 
+## Backup
+
+Run `bin/moodle-backup`.  
+This creates a timestamped folder in `~/backups` containing pgsql dump and moodledata directory.
+
 ## Update
 
-pass
+### Updating production server
+
+- activate Moodle's maintenance mode
+- backup production server (see above) and probably locally backup the backup
+- take the server down with `bin/moodle-docker-compose down`
+- apply updates to metal, docker environment, Moodle code, whatever you need to do
+- update `.env` if necessary.
+- probably run `git submodule update` (tell git to check out the submodules' commits specified in the codebase) and maybe `git submodule init` before that
+- run `bin/moodle-docker-compose up -d` or `bin/moodle-docker-compose up -d --build` if the docker compose has changed any container builds
+- restore the backup you made
+- visit the Moodle as an administrator to trigger database updates and configure any new settings 
+- check things look OK
+- deactivate maintenance mode
 
 ## Run tests
 
