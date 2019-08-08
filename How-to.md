@@ -3,6 +3,7 @@
 - `git clone https://github.com/leoauri/moodle-docker` or via SSH
 - `cd moodle-docker`
 - `git clone https://github.com/leoauri/street-college-moodle-core moodle` or via SSH
+- `cd moodle`
 - `cp .env-dist .env`
 - Setup environment variables:  
 `vi .env`
