@@ -47,7 +47,7 @@ Before updating production you should probably apply updates in a staging enviro
 - put production server in maintenance mode, make a backup
 - take production server out of maintenance mode
 - set up a staging environment in the same state as the production server  
-  Probably use ssh because you will log in with real passwords.  Just be aware that if you repeatedly restart the environment you could hit Let's Encrypt's rate limits.
+  Probably use SSH because you will log in with real passwords.  Just be aware that if you repeatedly restart the environment you could hit Let's Encrypt's rate limits.
 - restore the backup you made of the production server to the staging environment
 - check things are generally OK
 - take the environment down and do your updates, whatever you want (`.env`, `git submodule update`, ...?)
