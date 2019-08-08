@@ -40,6 +40,21 @@ This creates a timestamped folder in `~/backups` containing pgsql dump and moodl
 - check things look OK
 - deactivate maintenance mode
 
+### Staging
+
+Before updating production you should probably apply updates in a staging environment, to check that nothing breaks:
+
+- put production server in maintenance mode, make a backup
+- take production server out of maintenance mode
+- set up a staging environment in the same state as the production server  
+  Probably use ssh because you will log in with real passwords.  Just be aware that if you repeatedly restart the environment you could hit Let's Encrypt's rate limits.
+- restore the backup you made of the production server to the staging environment
+- check things are generally OK
+- take the environment down and do your updates, whatever you want (`.env`, `git submodule update`, ...?)
+- start the server (with `--build` if necessary)
+- restore the backup of the production server again
+- check everything
+
 ## Run tests
 
 ### Acceptance tests
