@@ -53,7 +53,7 @@ Before updating production you should probably apply updates in a staging enviro
 - take the environment down and do your updates, whatever you want (`.env`, `git submodule update`, ...?)
 - start the server (with `--build` if necessary)
 - restore the backup of the production server again
-- check everything
+- visit front page, check everything
 
 ## Run tests
 
