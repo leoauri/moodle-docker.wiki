@@ -49,7 +49,7 @@ Before updating production you should probably apply updates in a staging enviro
 - set up a staging environment in your desired upgrade state (`.env`, `git submodule update`, ...?)  
   Probably use SSH because you will log in with real passwords.  Just be aware that if you repeatedly restart the environment you could hit Let's Encrypt's rate limits.
 - start the server (with `--build` if necessary)
-- restore the backup of the production server again
+- restore the backup of the production server
 - visit front page, check everything
 
 ## Run tests
