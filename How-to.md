@@ -60,6 +60,15 @@ Before updating production you should probably apply updates in a staging enviro
 - restore the backup of the production server
 - visit front page, check everything
 
+### Upgrade metal
+
+This is only relevant to running in an Ubuntu/docker environment:
+
+Upgrade metal:
+  - `apt update`
+  - `apt upgrade -y`
+  - maybe `apt full-upgrade -y`
+
 ## Run tests
 
 ### Acceptance tests
