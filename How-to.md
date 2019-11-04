@@ -24,6 +24,14 @@ The directory provided should contain a pgsql dump named db_backup.sql and a moo
 Run `bin/moodle-backup`.  
 This creates a timestamped folder in `~/backups` containing pgsql dump and moodledata directory.
 
+## Activate maintenance mode
+
+There are various maintenance modes in Moodle, the "CLI maintenance mode" actually disables access to the webserver. 
+
+Run `docker exec -it moodle_webserver php admin/cli/maintenance.php --enable` from the docker host environment, or `docker exec -it moodle_webserver php admin/cli/maintenance.php --enablelater=5` to schedule maintenance mode 5 minutes from now.
+
+`docker exec -it moodle_webserver php admin/cli/maintenance.php --disable` brings the site back up.
+
 ## Update
 
 ### Updating production server
