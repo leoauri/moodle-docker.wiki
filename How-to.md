@@ -44,7 +44,7 @@ Run `docker exec -it moodle_webserver php admin/cli/maintenance.php --enable` fr
 - probably run `git submodule update` (tell git to check out the submodules' commits specified in the codebase) and maybe `git submodule init` before that
 - run `bin/moodle-docker-compose up -d` or `bin/moodle-docker-compose up -d --build` if the docker compose has changed any container builds
 - restore the backup you made
-- visit the Moodle as an administrator to trigger database updates and configure any new settings 
+- run `docker exec -it moodle_webserver php admin/cli/upgrade.php` to trigger any database upgrades 
 - check things look OK
 - deactivate maintenance mode
 
@@ -58,6 +58,7 @@ Before updating production you should probably apply updates in a staging enviro
   Probably use SSH because you will log in with real passwords.  Just be aware that if you repeatedly restart the environment you could hit Let's Encrypt's rate limits.
 - start the server (with `--build` if necessary)
 - restore the backup of the production server
+- run `docker exec -it moodle_webserver php admin/cli/upgrade.php` to trigger any database upgrades
 - visit front page, check everything
 
 ### Upgrade metal
