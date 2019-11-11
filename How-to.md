@@ -70,6 +70,20 @@ Upgrade metal:
   - `apt upgrade -y`
   - maybe `apt full-upgrade -y`
 
+### Update git repo
+
+Good summary of deploying codebase with git from [grimoire.ca](https://grimoire.ca/git/stop-using-git-pull-to-deploy):
+
+`cd` into the working tree
+```
+git fetch --all
+git checkout --force "${TARGET}"
+
+git submodule sync
+git submodule update --init --recursive
+```
+Where `${TARGET}` is the git object you wish to checkout (branch, tag, commit...)
+
 ## Run tests
 
 ### Acceptance tests
