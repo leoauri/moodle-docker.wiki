@@ -42,8 +42,8 @@ Run `docker exec -it moodle_webserver php admin/cli/maintenance.php --enable` fr
 - apply updates to metal, docker environment, Moodle code, whatever you need to do
 - update `.env` if necessary.
 - probably run `git submodule update` (tell git to check out the submodules' commits specified in the codebase) and maybe `git submodule init` before that
-- If you took the server down, bring back up with `bin/moodle-docker-compose up -d` or `bin/moodle-docker-compose up -d --build` if the docker compose has changed any container builds
-- restore the backup you made
+- if you took the server down, bring back up with `bin/moodle-docker-compose up -d` or `bin/moodle-docker-compose up -d --build` if the docker compose has changed any container builds
+- if you took the server down, restore the backup you made
 - run `docker exec -it moodle_webserver php admin/cli/upgrade.php` to trigger any database upgrades 
 - check things look OK
 - deactivate maintenance mode
