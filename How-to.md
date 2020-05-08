@@ -45,6 +45,7 @@ Run `docker exec -it moodle_webserver php admin/cli/maintenance.php --enable` fr
 - if you took the server down, bring back up with `bin/moodle-docker-compose up -d` or `bin/moodle-docker-compose up -d --build` if the docker compose has changed any container builds
 - if you took the server down, restore the backup you made
 - run `docker exec -it moodle_webserver php admin/cli/upgrade.php` to trigger any database upgrades 
+- if you didn't upgrade database and only added code, it may be necessary to purge caches: `docker exec -it moodle_webserver php admin/cli/purge_caches.php`.  Otherwise new classes may not be found and you get errors on your production site...
 - check things look OK
 - deactivate maintenance mode
 
