@@ -62,6 +62,14 @@ Before updating production you should probably apply updates in a staging enviro
 - run `docker exec -it moodle_webserver php admin/cli/upgrade.php` to trigger any database upgrades
 - visit front page, check everything
 
+### Updating moodle core
+
+Core is almost untouched, so rebasing should be trivial.
+* Check out the branch to which you wish to apply updates from upstream.
+* Use `git log` to find the last commit from upstream and copy the identifier.  This will serve as the `cut_point`.
+* Choose the upstream branch you wish to take updates from, probably of the form `upstream/MOODLE_39_STABLE`.
+* Use the command `git rebase --onto <upstream_branch> <cut_point>` to replay local commits onto the newer upstream branch.
+
 ### Upgrade metal
 
 This is only relevant to running in an Ubuntu/docker environment:
